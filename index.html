@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StratAI — Fractional Head of Data & AI for E-Commerce & Marketplaces</title>
+  <meta name="description" content="Founder-led fractional data and AI practice led by Vibhu Arul (ex-Meta). Unify full-funnel LTV/CAC, governed executive metrics, and AI-first reporting without a $350K full-time hire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-elevated: #0f1624;
+      --bg-card: #131c2e;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --emerald: #10b981;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 12, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.7);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), transparent 55%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-weight: 800;
+      max-width: 900px;
+      margin-bottom: 22px;
+    }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      color: var(--text-soft);
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 60px;
+    }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .metric-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .metric-val span { color: var(--emerald); }
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header { max-width: 680px; margin-bottom: 48px; }
+    .section-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-hover);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 1.02rem; }
+
+    /* Grid Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-highlight {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2), 0 16px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.22rem; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
+
+    /* Offer Pricing & Lists */
+    .price-line {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 14px 0 6px;
+    }
+    .price-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .check-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+    }
+    .check-list li {
+      font-size: 0.91rem;
+      color: var(--text-soft);
+      padding-left: 22px;
+      position: relative;
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Case Studies */
+    .case-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .case-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+
+    /* Stack Strip */
+    .stack-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .stack-pill {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* Founder */
+    .founder-box {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .cred-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+    }
+    .cred-list li { font-size: 0.92rem; color: var(--text-soft); }
+    .cred-list strong { color: #fff; display: block; font-size: 0.95rem; }
+
+    /* Final CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 56px 36px;
+      text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin-bottom: 14px; }
+    .cta-banner p {
+      color: var(--text-soft);
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 1.04rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .founder-box { grid-template-columns: 1fr; }
+      .cred-list { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 24px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span> StratAI
+      </a>
+      <nav class="nav-links">
+        <a href="#problems">Why StratAI</a>
+        <a href="#services">Engagements</a>
+        <a href="#results">Case Studies</a>
+        <a href="#founder">Leadership</a>
+      </nav>
+      <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-primary">Book a Data Health Call</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Founder-Led Fractional Data & AI Practice &middot; Ex-Meta &middot; US &amp; Canada</div>
+        <h1>The Data &amp; AI Foundation Your Board Expects—Without the $350K Full-Time Hire.</h1>
+        <p class="lead">
+          StratAI embeds with $10M–$200M e-commerce and marketplace leaders to unify full-funnel LTV/CAC, eliminate conflicting executive numbers, and deploy AI-first reporting that cuts turnaround from days to hours.
+        </p>
+        <div class="hero-actions">
+          <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-primary">Book a 30-Min Data Health Call</a>
+          <a href="#services" class="btn btn-secondary">See the 2-Week Audit</a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">$0 <span>&rarr;</span> $200M</div>
+            <div class="metric-label">Scaled data foundations across 6+ e-commerce &amp; marketplace startups</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span>95%</span> Faster</div>
+            <div class="metric-label">Executive reporting turnaround via AI-assisted workflows at Meta</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span>+35%</span> Conv.</div>
+            <div class="metric-label">Marketplace conversion lift &amp; +30% ARPU via growth experimentation &amp; ML</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span>80%</span> Less</div>
+            <div class="metric-label">Metric inconsistency across 85+ senior leaders via governed semantic layers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Triggers -->
+    <section id="problems" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">The Growth Wall</div>
+          <h2>You’ve outgrown plug-and-play dashboards—and bad data is now a P&amp;L tax.</h2>
+          <p>Most commerce and marketplace brands hit the exact same four bottlenecks between $10M and $150M.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Marketing, Product &amp; Finance Bring Different Numbers</h3>
+            <p>Meta Ads claims a 3.5x ROAS, Shopify shows flat net revenue, and Finance can’t reconcile contribution margin or true cohort LTV/CAC. Decisions stall while leaders argue over spreadsheets.</p>
+          </div>
+          <div class="card">
+            <h3>Board &amp; Weekly Reviews Take Days of Manual Wrangling</h3>
+            <p>Your team burns 2–4 days every week stitching exports from Shopify, Stripe, ad platforms, Airtable, and CRMs—leaving zero bandwidth for analysis that actually moves margin.</p>
+          </div>
+          <div class="card">
+            <h3>You Want AI Analytics—But Your Data Isn’t Governed</h3>
+            <p>Bolting AI onto messy pipelines only generates faster wrong answers. Without a clean semantic layer and metric definitions, AI pilots fail to gain executive trust.</p>
+          </div>
+          <div class="card">
+            <h3>A Full-Time Head of Data Takes 6 Months &amp; $350K+</h3>
+            <p>Recruiting a senior ex-FAANG leader costs $300K–$400K+ fully loaded and months of stalled roadmaps—while data debt and wasted ad spend compound every week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Value Ladder -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">How We Engage</div>
+          <h2>Start with a 2-week diagnostic. Scale into embedded leadership when you’re ready.</h2>
+          <p>Tool-agnostic strategy built around your P&amp;L—designed to pay for itself in recovered ad spend, margin clarity, and team velocity.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Tier 1 -->
+          <div class="card card-highlight">
+            <span class="badge">Recommended First Step</span>
+            <h3>Data, Margin &amp; AI-Readiness Audit</h3>
+            <div class="price-line">Starting at $5,000</div>
+            <div class="price-sub">Fixed-fee &middot; 2-week turnaround</div>
+            <p>In 14 days, we diagnose exactly why your numbers don’t match and hand you a prioritized blueprint to fix what matters most.</p>
+            <ul class="check-list">
+              <li>End-to-end audit of Shopify/Stripe, ad spend, CRM &amp; warehouse</li>
+              <li>Top 5 root causes of LTV/CAC &amp; margin discrepancies</li>
+              <li>AI-readiness &amp; metric governance scorecard</li>
+              <li>Prioritized 90-day roadmap with ROI &amp; quick wins</li>
+            </ul>
+            <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-primary">Book Audit Call</a>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="card">
+            <span class="badge" style="background: rgba(99,102,241,0.14); color: #a5b4fc; border-color: rgba(99,102,241,0.3);">Executive Seat</span>
+            <h3>Fractional Head of Data &amp; AI</h3>
+            <div class="price-line">Custom Retainer</div>
+            <div class="price-sub">Monthly &middot; Embedded 1–2 days/week</div>
+            <p>Senior executive ownership of your data roadmap, metric trust, and AI reporting strategy—ideal if you already have analysts or engineers.</p>
+            <ul class="check-list">
+              <li>Governed single source of truth for board &amp; exec reviews</li>
+              <li>Full-funnel attribution, LTV/CAC &amp; experimentation rigor</li>
+              <li>AI-first reporting workflows &amp; agentic analytics prototypes</li>
+              <li>Mentor existing analysts &amp; screen your future full-time hire</li>
+            </ul>
+            <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-secondary">Discuss Retainer</a>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="card">
+            <span class="badge" style="background: rgba(148,163,184,0.12); color: #cbd5e1; border-color: rgba(148,163,184,0.28);">Turnkey Function</span>
+            <h3>Leadership + Execution Pod</h3>
+            <div class="price-line">Custom Retainer</div>
+            <div class="price-sub">Monthly &middot; Strategy + Senior Engineering</div>
+            <p>A complete data department for less than one senior US hire. Vibhu owns architecture and leadership while vetted senior engineers ship production code.</p>
+            <ul class="check-list">
+              <li>Everything in Fractional Head of Data leadership</li>
+              <li>Hands-on pipeline, dbt modeling &amp; warehouse execution</li>
+              <li>Automated executive dashboards &amp; AI reporting agents</li>
+              <li>Zero recruiting overhead; rapid weekly delivery sprints</li>
+            </ul>
+            <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-secondary">Scope Your Pod</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="results" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Selected Track Record</div>
+          <h2>Built for boardroom outcomes, not vanity dashboards.</h2>
+          <p>Real commercial impact delivered across high-growth e-commerce, marketplaces, and Big Tech.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="case-kicker">E-Commerce &amp; Marketplaces &middot; Venture Portfolio</div>
+            <h3>Scaling 6+ Startups From $0 to $200M ARR</h3>
+            <div class="case-stats">
+              <span class="stat-pill">+35% Conversion</span>
+              <span class="stat-pill">+$1M ARR</span>
+              <span class="stat-pill">+30% ARPU</span>
+            </div>
+            <p>Built greenfield cloud data stacks and templatized growth analytics across a portfolio of DTC and marketplace startups. Uncovered a hidden supply bottleneck via a 1-week test (+35% conversion) and deployed an ML lookalike model matching top-LTV cohorts to paid campaigns (+$1M ARR).</p>
+          </div>
+
+          <div class="card">
+            <div class="case-kicker">Enterprise AI &amp; Governance &middot; Meta</div>
+            <h3>AI-First Reporting &amp; Metric Governance at Scale</h3>
+            <div class="case-stats">
+              <span class="stat-pill">95% Faster Reporting</span>
+              <span class="stat-pill">-80% Inconsistency</span>
+              <span class="stat-pill">13%+ Cost Reduction</span>
+            </div>
+            <p>Owned 500+ pipelines serving 85+ senior leaders and 500+ ICs. Standardized 12 core governed metrics adopted in VP/CTO planning and deployed AI reporting agents—cutting reporting turnaround from 3+ days to under 3 hours and driving 10x team output.</p>
+          </div>
+
+          <div class="card">
+            <div class="case-kicker">Consumer Growth &amp; Retail Turnarounds</div>
+            <h3>Real-Time Experimentation &amp; Margin Recovery</h3>
+            <div class="case-stats">
+              <span class="stat-pill">$5M &rarr; $70M Rev</span>
+              <span class="stat-pill">$550K Profit / 6 Days</span>
+              <span class="stat-pill">+340% Rev Growth</span>
+            </div>
+            <p>Owned end-to-end BI and real-time experimentation during $5M&rarr;$70M scale (generating $550K+ profit in 6 days). Through StratAI, unified fragmented customer data to drive 340% client revenue growth and restored profitability in 3 months via pricing and decision models.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool-Agnostic Stack -->
+    <section>
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div class="section-tag">Tool-Agnostic Strategy &middot; Commerce-Native Execution</div>
+          <h2>We unify the stack you already run—no forced replatforms.</h2>
+          <p>Whether your data lives in Shopify, Stripe, ad platforms, Airtable, or custom CRMs, we turn fragmented sources into one governed decision layer.</p>
+        </div>
+        <div class="stack-wrap">
+          <span class="stack-pill">Shopify &amp; Shopify Plus</span>
+          <span class="stack-pill">Stripe &amp; Billing</span>
+          <span class="stack-pill">Meta &amp; Google Ads</span>
+          <span class="stack-pill">Airtable &amp; Custom CRMs</span>
+          <span class="stack-pill">Snowflake / BigQuery / Redshift</span>
+          <span class="stack-pill">dbt &amp; Semantic Layers</span>
+          <span class="stack-pill">Fivetran &amp; Airflow</span>
+          <span class="stack-pill">Looker / Tableau / Power BI</span>
+          <span class="stack-pill">Python &amp; SQL</span>
+          <span class="stack-pill">Claude &amp; AI Reporting Agents</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder -->
+    <section id="founder" class="section-alt">
+      <div class="container">
+        <div class="founder-box">
+          <div>
+            <div class="section-tag">Meet Your Partner</div>
+            <h2 style="font-size: 2rem; margin-bottom: 14px;">Vibhu Arul</h2>
+            <p style="color: var(--accent-hover); font-weight: 600; margin-bottom: 16px;">Founder &amp; Fractional AI and Analytics Leader</p>
+            <p style="color: var(--text-soft); margin-bottom: 16px;">
+              With 15+ years bridging executive strategy and production data engineering, I help e-commerce and marketplace leadership teams turn messy commerce data into profitable growth and AI-ready reporting.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              Operating across New York and Toronto, I work directly with founders, CFOs, and investors as a hands-on strategic partner—bringing Big Tech rigor without Big Tech bureaucracy.
+            </p>
+          </div>
+          <ul class="cred-list">
+            <li><strong>Meta</strong>Lead Operations Analytics &amp; AI Engineer (500+ pipelines, AI reporting agents)</li>
+            <li><strong>Mechanism Ventures</strong>Head of Analytics &amp; Data Science (7 direct / 15 indirect across 6+ startups)</li>
+            <li><strong>Enthusiast Gaming</strong>Data Product Lead ($5M &rarr; $70M revenue growth)</li>
+            <li><strong>Deloitte / lululemon</strong>Retail planning &amp; inventory forecasting across 8B data points (-90% defects)</li>
+            <li><strong>University of Waterloo</strong>B.A.Sc. (Distinction), Systems Design Engineering — Management Science</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to trust your numbers—and scale profitably?</h2>
+          <p>Book a 30-minute Data Health Call. We’ll look at where your metrics conflict today, identify your fastest margin or LTV/CAC unlock, and tell you straight if a 2-week audit makes sense.</p>
+          <a href="REPLACE_WITH_BOOKING_URL" target="_blank" rel="noopener" class="btn btn-primary">Book Your 30-Min Data Health Call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 StratAI. Fractional Data &amp; AI Leadership &middot; New York &amp; Toronto.</div>
+      <div style="display: flex; gap: 20px;">
+        <a href="https://linkedin.com/in/vibhuarul" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:vibhu.a@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
